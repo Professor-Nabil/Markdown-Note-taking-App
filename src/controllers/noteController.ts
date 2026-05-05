@@ -4,10 +4,16 @@ import { renderMarkdown } from '../services/renderService.js';
 import { checkGrammar as checkGrammarService } from '../services/grammarService.js';
 
 export const saveNote = async (req: Request, res: Response) => {
-  const { content } = req.body;
-  if (!content) {
-    return res.status(400).json({ error: 'Content is required' });
+  let content = req.body.content;
+  
+  if (!content && req.file) {
+    content = req.file.buffer.toString('utf-8');
   }
+
+  if (!content) {
+    return res.status(400).json({ error: 'Content or file is required' });
+  }
+
   try {
     const id = await createNote(content);
     res.status(201).json({ message: 'Note saved successfully', id });

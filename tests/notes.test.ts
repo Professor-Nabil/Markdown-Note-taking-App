@@ -16,7 +16,7 @@ describe('Note API', () => {
       .post('/notes')
       .send({});
     expect(res.status).toBe(400);
-    expect(res.body.error).toBe('Content is required');
+    expect(res.body.error).toBe('Content or file is required');
   });
 
   afterAll(() => {
