@@ -19,7 +19,8 @@
   "dependencies": {
     "express": "^5.2.1",
     "markdown-it": "^14.1.1",
-    "uuid": "^14.0.0"
+    "uuid": "^14.0.0",
+    "write-good": "^1.0.8"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
@@ -27,6 +28,7 @@
     "@types/node": "^25.6.0",
     "@types/supertest": "^7.2.0",
     "@types/uuid": "^10.0.0",
+    "@types/write-good": "^1.0.3",
     "supertest": "^7.2.2",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",

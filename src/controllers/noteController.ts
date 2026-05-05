@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { createNote, getAllNotes, getNoteById } from '../services/noteService.js';
 import { renderMarkdown } from '../services/renderService.js';
+import { checkGrammar as checkGrammarService } from '../services/grammarService.js';
 
 export const saveNote = async (req: Request, res: Response) => {
   const { content } = req.body;
@@ -36,4 +37,13 @@ export const renderNote = async (req: Request, res: Response) => {
   } catch (error) {
     res.status(404).json({ error: 'Note not found' });
   }
+};
+
+export const checkGrammar = async (req: Request, res: Response) => {
+  const { content } = req.body;
+  if (!content) {
+    return res.status(400).json({ error: 'Content is required' });
+  }
+  const suggestions = checkGrammarService(content);
+  res.json({ suggestions });
 };
